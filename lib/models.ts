@@ -82,7 +82,7 @@ export const CHECKPOINTS: readonly CheckpointOption[] = [
   },
   {
     id: "animagine",
-    name: "Animagine XL",
+    name: "Animagine XL 3.1",
     tagline: "Anime & illustration",
     modelName: "cagliostrolab/animagine-xl-3.1",
     accent: "from-fuchsia-500/50 to-violet-700/40",
@@ -111,6 +111,111 @@ export const CHECKPOINTS: readonly CheckpointOption[] = [
       "an elven ranger in an enchanted forest",
       "a steampunk inventor in a cluttered workshop",
       "a dragon rider soaring above the clouds",
+    ],
+  },
+  // ── The following 6 were added by ranking HuggingFace's diffusers-library
+  // models by real download counts (checked live), picked for a mix of the
+  // most-used photoreal / anime / general-purpose SDXL checkpoints that are
+  // confirmed diffusers-format (model_index.json + unet/vae/text_encoder
+  // folders) and therefore compatible with fal-ai/lora's `model_name`.
+  {
+    id: "juggernaut",
+    name: "Juggernaut XL",
+    tagline: "The internet's most-used photoreal SDXL",
+    modelName: "RunDiffusion/Juggernaut-XL-v9",
+    accent: "from-red-500/50 to-orange-700/40",
+    pattern:
+      "radial-gradient(circle at 28% 25%, #fee2e2 0%, #f87171 30%, #7f1d1d 75%, #1c0a0a 100%)",
+    thumbUrl:
+      "https://huggingface.co/RunDiffusion/Juggernaut-XL-v9/resolve/main/assets/Juggernaut_v9_banner.webp",
+    suggestedPrompts: [
+      "a professional headshot in natural window light, shallow depth of field",
+      "a rain-soaked city street at night, neon reflections, cinematic",
+      "an athlete captured mid-motion in a stadium, dramatic stadium lights",
+      "a moody forest portrait at dusk, volumetric fog",
+    ],
+  },
+  {
+    id: "animagine-4",
+    name: "Animagine XL 4.0",
+    tagline: "Latest-gen anime, most-downloaded anime SDXL",
+    modelName: "cagliostrolab/animagine-xl-4.0",
+    accent: "from-pink-500/50 to-purple-700/40",
+    pattern:
+      "linear-gradient(300deg, transparent 52%, rgba(255,255,255,0.7) 53% 58%, transparent 59%), linear-gradient(120deg, #f9a8d4 0%, #c084fc 55%, #818cf8 100%)",
+    thumbUrl:
+      "https://cdn-uploads.huggingface.co/production/uploads/6365c8dbf31ef76df4042821/_tsxjwf3VPu94xh9wJSbo.png",
+    suggestedPrompts: [
+      "an anime hero standing atop a skyscraper at sunset, wind-blown cape",
+      "a detailed anime portrait with intricate hair, soft cel-shading",
+      "a fantasy anime knight in glowing armor, dramatic clouds",
+      "a vibrant anime festival scene, lanterns and fireworks",
+    ],
+  },
+  {
+    id: "illustrious",
+    name: "Illustrious XL",
+    tagline: "Illustration-focused, flexible character art",
+    modelName: "OnomaAIResearch/Illustrious-xl-early-release-v0",
+    accent: "from-indigo-500/50 to-slate-700/40",
+    pattern:
+      "radial-gradient(circle at 65% 30%, rgba(129,140,248,0.85) 0%, transparent 45%), linear-gradient(160deg, #1e1b4b 0%, #0f172a 100%)",
+    thumbUrl:
+      "https://cdn-uploads.huggingface.co/production/uploads/65eea2d62cc24ebc6dbe16c0/dXvGxUKjcsqzt_gDWc9FU.png",
+    suggestedPrompts: [
+      "a stylized illustrated character in a dynamic action pose",
+      "a hand-painted fantasy portrait with rich linework",
+      "a bold graphic-novel style figure against a dramatic backdrop",
+      "an ornate illustrated character in flowing fabric, painterly detail",
+    ],
+  },
+  {
+    id: "ssd-1b",
+    name: "SSD-1B",
+    tagline: "Distilled, fast, clean graphic-design look",
+    modelName: "segmind/SSD-1B",
+    accent: "from-slate-400/50 to-zinc-700/40",
+    pattern:
+      "repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 14px), linear-gradient(160deg, #52525b 0%, #18181b 100%)",
+    thumbUrl:
+      "https://cdn-uploads.huggingface.co/production/uploads/62039c2d91d53938a643317d/WveKcu7q5PyZEwNezyyMC.png",
+    suggestedPrompts: [
+      "a minimalist graphic design poster of a figure in motion",
+      "a bold flat-color illustration of a person striking a pose",
+      "a stylized editorial illustration, clean lines and shapes",
+      "a simple silhouette-style composition with dramatic backlight",
+    ],
+  },
+  {
+    id: "fluently",
+    name: "Fluently XL",
+    tagline: "Balanced photoreal + artistic, correct anatomy",
+    modelName: "fluently/Fluently-XL-Final",
+    accent: "from-yellow-400/50 to-orange-500/40",
+    pattern:
+      "radial-gradient(circle at 32% 30%, #fef9c3 0%, #fb923c 40%, #7c2d12 80%)",
+    thumbUrl: "https://huggingface.co/fluently/Fluently-XL-Final/resolve/main/images/preview.png",
+    suggestedPrompts: [
+      "a natural, well-lit portrait with balanced realistic detail",
+      "a person in a scenic outdoor setting, soft natural light",
+      "a stylish editorial photo with clean, accurate anatomy",
+      "a warm, cinematic scene with gentle golden-hour lighting",
+    ],
+  },
+  {
+    id: "colorfulxl",
+    name: "ColorfulXL",
+    tagline: "Vivid, cool-toned, atmospheric detail",
+    modelName: "recoilme/colorfulxl",
+    accent: "from-teal-400/50 to-blue-600/40",
+    pattern:
+      "conic-gradient(from 200deg at 40% 40%, #2dd4bf, #60a5fa, #a78bfa, #2dd4bf)",
+    thumbUrl: "https://huggingface.co/recoilme/colorfulxl/resolve/main/collage.jpg",
+    suggestedPrompts: [
+      "a figure in a vivid neon-lit alley, saturated color palette",
+      "a dreamlike scene with a bold cool-toned color grade",
+      "an atmospheric portrait with vibrant rim lighting",
+      "a richly colored fantasy landscape scene with a lone figure",
     ],
   },
 ];
@@ -165,6 +270,95 @@ export const LORAS: readonly LoraOption[] = [
     // of NSFW-titled ones we deliberately skipped).
     thumbUrl:
       "https://huggingface.co/ostris/crayon_style_lora_sdxl/resolve/main/samples/02958-448093496-people%20sitting%20around%20a%20camp%20fire%2C%20roasting%20marshmallows%20%20%20%20_lora_crayons_v1_sdxl_1_.jpeg",
+  },
+  // ── The following 7 were added from a curated, widely-used list of SDXL
+  // LoRAs (HuggingFace's own "Awesome SDXL LoRAs" collection / LoRA the
+  // Explorer space) plus real download-count checks, picked for a mix of
+  // popularity and visually distinct styles. Each `path` is the LoRA's own
+  // HF repo, verified to publish standard SDXL `.safetensors` weights.
+  {
+    id: "papercut",
+    name: "Papercut",
+    tagline: "Layered paper-cutout look",
+    path: "TheLastBen/Papercut_SDXL",
+    scale: 1,
+    triggerPhrase: "papercut",
+    accent: "from-yellow-500/50 to-red-600/40",
+    pattern:
+      "repeating-linear-gradient(60deg, #fde68a 0 10px, #f87171 10px 20px, #fbbf24 20px 30px)",
+    thumbUrl: "https://huggingface.co/TheLastBen/Papercut_SDXL/resolve/main/images/pc%20(1).webp",
+  },
+  {
+    id: "watercolor",
+    name: "Watercolor",
+    tagline: "Soft painted watercolor wash",
+    path: "ostris/watercolor_style_lora_sdxl",
+    scale: 1,
+    accent: "from-sky-400/50 to-purple-500/40",
+    pattern:
+      "radial-gradient(circle at 40% 35%, rgba(196,181,253,0.85) 0%, rgba(125,211,252,0.6) 45%, transparent 75%), linear-gradient(160deg, #e0f2fe 0%, #ede9fe 100%)",
+    thumbUrl:
+      "https://huggingface.co/ostris/watercolor_style_lora_sdxl/resolve/main/samples/03014-3386049647-marty%20mcfly%20%20_lora_watercolor_v1_sdxl_1_.jpeg",
+  },
+  {
+    id: "coloring-book",
+    name: "Coloring Book",
+    tagline: "Clean black-and-white line art",
+    path: "artificialguybr/ColoringBookRedmond-V2",
+    scale: 1,
+    triggerPhrase: "Coloring Book",
+    accent: "from-neutral-200/40 to-neutral-500/30",
+    pattern:
+      "repeating-linear-gradient(90deg, #18181b 0 2px, #fafafa 2px 10px)",
+    thumbUrl:
+      "https://huggingface.co/artificialguybr/ColoringBookRedmond-V2/resolve/main/00493-1759595235.png",
+  },
+  {
+    id: "anime-detailer",
+    name: "Anime Detailer",
+    tagline: "Sharper anime linework & detail",
+    path: "Linaqruf/anime-detailer-xl-lora",
+    scale: 1,
+    accent: "from-rose-400/50 to-fuchsia-600/40",
+    pattern:
+      "linear-gradient(310deg, transparent 55%, rgba(255,255,255,0.7) 56% 60%, transparent 61%), linear-gradient(120deg, #fb7185 0%, #d946ef 100%)",
+    thumbUrl:
+      "https://cdn-uploads.huggingface.co/production/uploads/6365c8dbf31ef76df4042821/RFtKV5Q6-8pWRzUA7AjOw.png",
+  },
+  {
+    id: "voxel",
+    name: "Voxel",
+    tagline: "Blocky voxel / low-poly look",
+    path: "Fictiverse/Voxel_XL_Lora",
+    scale: 1,
+    triggerPhrase: "voxel style",
+    accent: "from-lime-400/50 to-cyan-600/40",
+    pattern: "repeating-conic-gradient(#67e8f9 0% 25%, #0891b2 0% 50%) 0 0 / 14px 14px",
+    thumbUrl:
+      "https://cdn-uploads.huggingface.co/production/uploads/635749860725c2f190a76e88/nD-or57fKyKY-HdYsDAC0.png",
+  },
+  {
+    id: "cyborg",
+    name: "Cyborg Style",
+    tagline: "Sci-fi android / cyborg texture",
+    path: "goofyai/cyborg_style_xl",
+    scale: 1,
+    triggerPhrase: "cyborg style",
+    accent: "from-slate-400/50 to-cyan-700/40",
+    pattern:
+      "linear-gradient(135deg, #94a3b8 0%, #0e7490 55%, #082f49 100%)",
+    thumbUrl: "https://huggingface.co/goofyai/cyborg_style_xl/resolve/main/cyborg.jpeg",
+  },
+  {
+    id: "embroidery",
+    name: "Embroidery",
+    tagline: "Stitched patch / embroidered texture",
+    path: "ostris/embroidery_style_lora_sdxl",
+    scale: 1,
+    accent: "from-rose-500/50 to-orange-600/40",
+    pattern: "repeating-radial-gradient(circle, #fb7185 0 3px, #fdba74 3px 6px)",
+    thumbUrl:
+      "https://huggingface.co/ostris/embroidery_style_lora_sdxl/resolve/main/samples/03329-688247848-rocket%20raccoon%20drinking%20a%20beer%20_%20_lora_embroidered_style_v1_sdxl_1_.jpeg",
   },
 ];
 
