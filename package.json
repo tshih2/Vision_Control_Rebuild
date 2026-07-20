@@ -11,7 +11,7 @@
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.14",
     "gsap": "^3.12.5",
-    "next": "15.1.9",
+    "next": "15.1.11",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "server-only": "^0.0.1"
