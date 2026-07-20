@@ -5,6 +5,7 @@ import gsap from "gsap";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import Portal from "@/components/Portal";
 import {
+  DEFAULT_VISIBILITY_THRESHOLD,
   PHOTO_VISIBILITY_THRESHOLD,
   drawOverlay,
   hasAnyPose,
@@ -365,7 +366,14 @@ export default function StageCanvas({
     }
     try {
       const aspect = video.videoWidth / Math.max(1, video.videoHeight);
-      onCapture(renderControlImagePng(landmarks, aspect));
+      // mirror: true — the live preview is shown horizontally flipped (see
+      // mirrorClass below) so it feels like looking in a mirror, but the
+      // landmarks themselves are detected on the raw, unmirrored frame.
+      // Without flipping here, the exported skeleton comes out left/right
+      // reversed relative to what the user actually saw of themselves.
+      onCapture(
+        renderControlImagePng(landmarks, aspect, DEFAULT_VISIBILITY_THRESHOLD, true)
+      );
 
       // Freeze the stage at this exact instant instead of continuing to show
       // the live feed: snapshot the current raw video frame (unmirrored —

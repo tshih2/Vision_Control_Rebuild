@@ -171,11 +171,20 @@ function toCocoPoints(landmarks: PosePoint[]): Array<CocoPoint | null> {
  *
  * The source frame's aspect ratio is preserved (letterboxed) so the pose is
  * not distorted when the source is not square.
+ *
+ * `mirror`: MediaPipe detects landmarks on the raw, unmirrored camera frame,
+ * but the live webcam preview is shown horizontally flipped (CSS) so it
+ * feels like a natural mirror. Pass `true` for the live-capture path so the
+ * exported skeleton's left/right matches what the user actually saw of
+ * themselves on screen — without it, the generated pose comes out
+ * mirror-flipped relative to the on-screen preview. Uploaded photos are
+ * never mirrored on screen, so that path should leave this `false`.
  */
 export function renderControlImagePng(
   landmarks: PosePoint[],
   videoAspect: number,
-  threshold: number = DEFAULT_VISIBILITY_THRESHOLD
+  threshold: number = DEFAULT_VISIBILITY_THRESHOLD,
+  mirror: boolean = false
 ): string {
   const size = CONTROL_IMAGE_SIZE;
   const canvas = document.createElement("canvas");
@@ -206,7 +215,7 @@ export function renderControlImagePng(
   }
 
   const points = toCocoPoints(landmarks);
-  const px = (p: CocoPoint) => offX + p.x * drawW;
+  const px = (p: CocoPoint) => offX + (mirror ? 1 - p.x : p.x) * drawW;
   const py = (p: CocoPoint) => offY + p.y * drawH;
 
   // Limbs: thick round strokes at 60% brightness (matches the reference
