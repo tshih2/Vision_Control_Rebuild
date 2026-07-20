@@ -68,6 +68,10 @@ export default function StageCanvas({
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  // A still snapshot of the video frame at the exact instant "Capture pose"
+  // was clicked. While set, this replaces the live <video> so the stage
+  // freezes instead of continuing to follow the person's movement.
+  const [frozenUrl, setFrozenUrl] = useState<string | null>(null);
 
   const photoMode = photoUrl !== null;
 
@@ -217,6 +221,7 @@ export default function StageCanvas({
     setCamera("idle");
     setPoseInFrame(false);
     setFullBody(false);
+    setFrozenUrl(null);
   }, []);
 
   const clearPhoto = useCallback(() => {
@@ -230,6 +235,7 @@ export default function StageCanvas({
 
   const enableCamera = useCallback(async () => {
     setCaptureNote(null);
+    setFrozenUrl(null);
     clearPhoto();
     setCamera("starting");
     try {
@@ -360,10 +366,34 @@ export default function StageCanvas({
     try {
       const aspect = video.videoWidth / Math.max(1, video.videoHeight);
       onCapture(renderControlImagePng(landmarks, aspect));
+
+      // Freeze the stage at this exact instant instead of continuing to show
+      // the live feed: snapshot the current raw video frame (unmirrored —
+      // the same CSS mirror class used on <video> is reapplied when this is
+      // rendered, so it lines up with the already-frozen overlay drawing)
+      // and stop the detection loop so nothing keeps updating underneath it.
+      const snap = document.createElement("canvas");
+      snap.width = video.videoWidth;
+      snap.height = video.videoHeight;
+      const sctx = snap.getContext("2d");
+      if (sctx) {
+        sctx.drawImage(video, 0, 0, snap.width, snap.height);
+        setFrozenUrl(snap.toDataURL("image/jpeg", 0.92));
+      }
+      cancelAnimationFrame(rafRef.current);
     } catch {
       setCaptureNote("Could not export the skeleton image. Please try again.");
     }
   }, [onCapture]);
+
+  // Re-shoot brings the phase back to "capture" — resume live tracking
+  // instead of leaving the frozen snapshot on screen.
+  useEffect(() => {
+    if (phase !== "capture" || !frozenUrl) return;
+    setFrozenUrl(null);
+    if (camera === "on" && detector === "ready") runLoop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run only on phase transitions back into "capture"
+  }, [phase]);
 
   const cameraOn = camera === "on";
   const hasSource = cameraOn || photoMode;
@@ -447,9 +477,20 @@ export default function StageCanvas({
         playsInline
         muted
         className={`absolute inset-0 h-full w-full object-cover${mirrorClass}${
-          photoMode || phase === "result" ? " hidden" : ""
+          photoMode || phase === "result" || frozenUrl ? " hidden" : ""
         }`}
       />
+      {/* Frozen snapshot of the video at the instant "Capture pose" was
+          clicked — shown in place of the live feed so the stage stops
+          following movement once a pose has been captured. */}
+      {frozenUrl && !photoMode && phase !== "result" && (
+        // eslint-disable-next-line @next/next/no-img-element -- local canvas snapshot data URL
+        <img
+          src={frozenUrl}
+          alt="Captured pose frame"
+          className={`absolute inset-0 h-full w-full object-cover${mirrorClass}`}
+        />
+      )}
       {/* Only while directing/generating — the result phase has its own
           backdrop below, and without this gate the original photo kept
           showing through the letterbox around the generated result. */}
