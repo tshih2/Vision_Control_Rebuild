@@ -335,15 +335,20 @@ export default function ModelLibrary({
             <div className="flex items-center gap-2">
               {skeleton && (
                 <div
-                  className="h-9 w-9 overflow-hidden rounded-md border border-white/10 bg-black"
-                  title="Captured pose signal"
+                  className="flex items-center gap-1.5"
+                  title="This exact captured pose is sent with every generation, including Regenerate — it only changes when you re-shoot."
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- local data URL thumb */}
-                  <img
-                    src={skeleton}
-                    alt="Captured pose skeleton"
-                    className="h-full w-full object-contain"
-                  />
+                  <div className="h-9 w-9 overflow-hidden rounded-md border border-emerald-400/40 bg-black">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local data URL thumb */}
+                    <img
+                      src={skeleton}
+                      alt="Captured pose skeleton"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-wide text-emerald-400/90">
+                    pose locked
+                  </span>
                 </div>
               )}
               <BrowseAllButton

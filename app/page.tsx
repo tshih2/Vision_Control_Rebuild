@@ -19,8 +19,13 @@ import type {
 } from "@/lib/types";
 
 const POLL_INTERVAL_MS = 2500;
-// First run of a checkpoint can cold-load weights on the provider side.
-const POLL_TIMEOUT_MS = 300_000;
+// First run of a checkpoint/LoRA cold-loads its weights on fal's side, which
+// can take several minutes — especially right after adding a batch of new
+// models that have never run on this account before. 5 minutes was cutting
+// that off client-side before fal had actually failed, making runs look
+// "cancelled" when they may well have still succeeded. 15 minutes gives
+// cold starts real room while still bounding a genuinely stuck request.
+const POLL_TIMEOUT_MS = 900_000;
 
 type GenerationPhase =
   | { phase: "idle" }
@@ -66,6 +71,7 @@ export default function Home() {
   const [aspectRatioId, setAspectRatioId] = useState(DEFAULT_ASPECT_RATIO_ID);
   const [remaining, setRemaining] = useState<number | null>(null);
   const [gen, setGen] = useState<GenerationPhase>({ phase: "idle" });
+  const [elapsedSec, setElapsedSec] = useState(0);
   const pollStartedRef = useRef<number>(0);
 
   // ── initial server status ──────────────────────────────────────────────────
@@ -100,6 +106,10 @@ export default function Home() {
     if (!skeleton || prompt.trim().length === 0) return;
     setGen({ phase: "submitting" });
     setPhase("generating");
+    // Start the clock at the moment the user clicked Generate, not once
+    // polling begins, so both the timeout and the on-screen elapsed timer
+    // reflect the full wait the user actually experiences.
+    pollStartedRef.current = Date.now();
     try {
       const payload: CreateGenerationRequest = {
         prompt: prompt.trim(),
@@ -130,7 +140,6 @@ export default function Home() {
 
       const created = data as CreateGenerationResponse;
       if (created.remaining !== null) setRemaining(created.remaining);
-      pollStartedRef.current = Date.now();
       setGen({ phase: "polling", id: created.id, status: "pending" });
     } catch {
       setGen({
@@ -211,6 +220,21 @@ export default function Home() {
 
   const busy = gen.phase === "submitting" || gen.phase === "polling";
   const resultUrl = gen.phase === "succeeded" ? gen.imageUrl : null;
+
+  // ── elapsed-time readout while generating ──────────────────────────────────
+  // Cold starts on a first-time model can run several minutes; without a
+  // visible ticking counter that reads as "stuck" rather than "still working."
+  useEffect(() => {
+    if (!busy) {
+      setElapsedSec(0);
+      return;
+    }
+    const tick = () =>
+      setElapsedSec(Math.max(0, Math.floor((Date.now() - pollStartedRef.current) / 1000)));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [busy]);
 
   const generationAvailable =
     (serverStatus?.configured ?? true) || (serverStatus?.mock ?? false);
@@ -318,7 +342,10 @@ export default function Home() {
                 : "Queued — waiting for the model…"}
             </span>
             <span className="font-mono text-[10px] text-neutral-500">
-              10–60 s · first run of a model can take minutes
+              {elapsedSec}s elapsed
+              {elapsedSec < 60
+                ? " · typical run is 10–60s"
+                : " · a first run of a new model can take several minutes — still working"}
             </span>
           </div>
         </div>
